@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Friday, December 4, 2026 8:30 AM -->
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <title>HeatGenerationMonitor - v0.12.0.28</title>
+  <style>
+      a,
+      a:visited,
+      a:active,
+      a:focus,
+      a:hover {
+          color: #00e;
+      }
+
+      code {
+          white-space: pre;
+      }
+
+      body,
+      table {
+          margin: 0;
+          padding: 0;
+          font-family: serif;
+      }
+
+      table {
+          border-collapse: collapse;
+          min-height: 100vh;
+          min-width: 100vw;
+      }
+
+      td {
+          padding: 0.5rem;
+      }
+
+      td#title {
+          top: 1px;
+          left: 1px;
+          z-index: 1000;
+          text-align: center;
+          font-size: 2rem;
+          font-weight: bold;
+      }
+
+      td.state {
+          top: 1px;
+          z-index: 100;
+          vertical-align: top;
+          overflow: hidden;
+      }
+
+      td.state > div.ref {
+          position: absolute;
+          left: -50vw;
+          height: 0;
+          display: block;
+          top: -1px;
+          width: 100vw;
+      }
+
+      td.state > div.state {
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+      }
+
+      td.clause {
+          left: 1px;
+          z-index: 100;
+          padding-left: 0;
+      }
+
+      td.clause > div.inner {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+      }
+
+      td.clause > div.inner > div.index {
+          font-size: 2rem;
+          font-weight: bold;
+          text-align: center;
+          flex-basis: 4rem;
+          width: 4rem;
+          flex-grow: 0;
+          flex-shrink: 0;
+      }
+
+      td#title,
+      td.state,
+      td.clause {
+          position: sticky;
+          background: #fff;
+          border: none;
+          outline: 1px solid #000;
+      }
+
+      td.transition {
+          position: relative;
+          z-index: 10;
+          border: 1px solid #000;
+      }
+
+      td.transition > div.actions {
+          margin-bottom: 0.5rem;
+      }
+
+      td.transition > div.transition {
+          font-size: 0.75rem;
+          font-family: sans-serif;
+      }
+
+      p.version {
+          margin: 0;
+          padding: 0.5rem;
+          font-family: sans-serif;
+          font-size: 0.875rem;
+      }
+
+      td.transition.empty {
+          background: #eee;
+      }
+  </style>
+</head>
+<body>
+<p class="version">v0.12.0.28, Commit a04aeee3 <strong></strong></p>
+<table><tr><td id="title">HeatGenerationMonitor</td><td class="state"><div id="b9feff6d-4a98-3727-9d4d-0411695f6123-Idle" class="ref"></div><div class="state">Idle</div><div class="updates"><code></code></div></td><td class="state"><div id="b9feff6d-4a98-3727-9d4d-0411695f6123-Active" class="ref"></div><div class="state">Active</div><div class="updates"><code></code></div></td><td class="state"><div id="b9feff6d-4a98-3727-9d4d-0411695f6123-Critical" class="ref"></div><div class="state">Critical</div><div class="updates"><code></code></div></td><td class="state"><div id="b9feff6d-4a98-3727-9d4d-0411695f6123-Pause" class="ref"></div><div class="state">Pause</div><div class="updates"><code></code></div></td><td class="state"><div id="b9feff6d-4a98-3727-9d4d-0411695f6123-Malfunction" class="ref"></div><div class="state">Malfunction</div><div class="updates"><code></code></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">1</div><div class="clause"><code>IHeatPumpControlStateMachine.IsRequestingHeatPumpMonitoring == true</code></div></div></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+RestartMeasurementAfterWarmWaterDraw = false;
+MeasurementInterval.StopAndReset();
+StartupGrace.Start();
+HeatGenerationMonitorStateMachine.LogStartupGraceStarted();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">2</div><div class="clause"><code>IHeatPumpControlStateMachine.IsRequestingHeatPumpMonitoring == false ||
+IPressostatControlStateMachine.IsRequestingHeatPumpMonitoringStop == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+RestartMeasurementAfterWarmWaterDraw = false;
+StartupGrace.StopAndReset();
+MeasurementInterval.StopAndReset();
+HeatGenerationMonitorStateMachine.EndMeasurementPeriod(&quot;heat-pump monitoring stopped&quot;);</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Idle">Idle</a></div></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+RestartMeasurementAfterWarmWaterDraw = false;
+StartupGrace.StopAndReset();
+MeasurementInterval.StopAndReset();
+HeatGenerationMonitorStateMachine.EndMeasurementPeriod(&quot;heat-pump monitoring stopped&quot;);</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Idle">Idle</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">3</div><div class="clause"><code>HeatGenerationMonitorStateMachine.IsTargetTemperatureReached() == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+PauseCount = 0;
+RestartMeasurementAfterWarmWaterDraw = false;
+StartupGrace.StopAndReset();
+MeasurementInterval.StopAndReset();
+HeatGenerationMonitorStateMachine.LogTargetTemperatureReached();
+HeatGenerationMonitorStateMachine.EndMeasurementPeriod(&quot;reservoir target temperature reached&quot;);</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Idle">Idle</a></div></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+PauseCount = 0;
+RestartMeasurementAfterWarmWaterDraw = false;
+StartupGrace.StopAndReset();
+MeasurementInterval.StopAndReset();
+HeatGenerationMonitorStateMachine.LogTargetTemperatureReached();
+HeatGenerationMonitorStateMachine.EndMeasurementPeriod(&quot;reservoir target temperature reached&quot;);</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Idle">Idle</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">4</div><div class="clause"><code>HeatGenerationMonitorStateMachine.IsWarmWaterDrawOrRecoveryActive() == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+StartupGrace.StopAndReset();
+MeasurementInterval.StopAndReset();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+StartupGrace.StopAndReset();
+MeasurementInterval.StopAndReset();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">5</div><div class="clause"><code>RestartMeasurementAfterWarmWaterDraw == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>RestartMeasurementAfterWarmWaterDraw = false;
+MeasurementInterval.Start();
+HeatGenerationMonitorStateMachine.BeginMeasurementPeriod();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">6</div><div class="clause"><code>StartupGrace.ElapsedTime() &gt;= IHeatGenerationMonitorConfiguration.StartupGraceDuration</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>StartupGrace.StopAndReset();
+MeasurementInterval.Start();
+HeatGenerationMonitorStateMachine.BeginMeasurementPeriod();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">7</div><div class="clause"><code>CriticalMeasurementCount &gt;= IHeatGenerationMonitorConfiguration.MaximumCriticalMeasurementCount</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>PauseCount++;
+MeasurementInterval.StopAndReset();
+HeatGenerationMonitorStateMachine.EndMeasurementPeriod(&quot;heat-generation pause requested&quot;);
+Pause.Start();
+IsRequestingPause = true;</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Pause">Pause</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">8</div><div class="clause"><code>MeasurementInterval.ElapsedTime() &gt; IHeatGenerationMonitorConfiguration.CriticalMeasurementInterval &amp;&amp;
+HeatGenerationMonitorStateMachine.GetUninterruptedTemperatureIncreasePerHour() &gt;=
+  IHeatGenerationMonitorConfiguration.MinimumTemperatureIncreasePerHour</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+PauseCount = 0;
+HeatGenerationMonitorStateMachine.CompleteMeasurementPeriod(&quot;successful&quot;);
+MeasurementInterval.StopAndReset();
+MeasurementInterval.Start();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+PauseCount = 0;
+HeatGenerationMonitorStateMachine.CompleteMeasurementPeriod(&quot;successful&quot;);
+MeasurementInterval.StopAndReset();
+MeasurementInterval.Start();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">9</div><div class="clause"><code>MeasurementInterval.ElapsedTime() &gt; IHeatGenerationMonitorConfiguration.CriticalMeasurementInterval &amp;&amp;
+HeatGenerationMonitorStateMachine.GetUninterruptedTemperatureIncreasePerHour() &lt;
+  IHeatGenerationMonitorConfiguration.MinimumTemperatureIncreasePerHour</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 1;
+HeatGenerationMonitorStateMachine.CompleteMeasurementPeriod(&quot;critical&quot;);
+MeasurementInterval.StopAndReset();
+MeasurementInterval.Start();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Critical">Critical</a></div></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount++;
+HeatGenerationMonitorStateMachine.CompleteMeasurementPeriod(&quot;critical&quot;);
+MeasurementInterval.StopAndReset();
+MeasurementInterval.Start();</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Critical">Critical</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">10</div><div class="clause"><code>IHeatGenerationPauseMonitorStateMachine.IsDetectingMalfunction == true</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Pause.StopAndReset();
+IsRequestingPause = false;</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Malfunction">Malfunction</a></div></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">11</div><div class="clause"><code>Pause.ElapsedTime() &gt; IHeatGenerationMonitorConfiguration.MaximumPauseDuration</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>CriticalMeasurementCount = 0;
+Pause.StopAndReset();
+IsRequestingPause = false;</code></div><div class="transition">Go to <a href="#b9feff6d-4a98-3727-9d4d-0411695f6123-Idle">Idle</a></div></td><td class="transition empty"></td></tr></table>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Friday, December 4, 2026 5:35 PM -->
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <title>FlowHeaterToken - v0.12.0.29</title>
+  <style>
+      a,
+      a:visited,
+      a:active,
+      a:focus,
+      a:hover {
+          color: #00e;
+      }
+
+      code {
+          white-space: pre;
+      }
+
+      body,
+      table {
+          margin: 0;
+          padding: 0;
+          font-family: serif;
+      }
+
+      table {
+          border-collapse: collapse;
+          min-height: 100vh;
+          min-width: 100vw;
+      }
+
+      td {
+          padding: 0.5rem;
+      }
+
+      td#title {
+          top: 1px;
+          left: 1px;
+          z-index: 1000;
+          text-align: center;
+          font-size: 2rem;
+          font-weight: bold;
+      }
+
+      td.state {
+          top: 1px;
+          z-index: 100;
+          vertical-align: top;
+          overflow: hidden;
+      }
+
+      td.state > div.ref {
+          position: absolute;
+          left: -50vw;
+          height: 0;
+          display: block;
+          top: -1px;
+          width: 100vw;
+      }
+
+      td.state > div.state {
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+      }
+
+      td.clause {
+          left: 1px;
+          z-index: 100;
+          padding-left: 0;
+      }
+
+      td.clause > div.inner {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+      }
+
+      td.clause > div.inner > div.index {
+          font-size: 2rem;
+          font-weight: bold;
+          text-align: center;
+          flex-basis: 4rem;
+          width: 4rem;
+          flex-grow: 0;
+          flex-shrink: 0;
+      }
+
+      td#title,
+      td.state,
+      td.clause {
+          position: sticky;
+          background: #fff;
+          border: none;
+          outline: 1px solid #000;
+      }
+
+      td.transition {
+          position: relative;
+          z-index: 10;
+          border: 1px solid #000;
+      }
+
+      td.transition > div.actions {
+          margin-bottom: 0.5rem;
+      }
+
+      td.transition > div.transition {
+          font-size: 0.75rem;
+          font-family: sans-serif;
+      }
+
+      p.version {
+          margin: 0;
+          padding: 0.5rem;
+          font-family: sans-serif;
+          font-size: 0.875rem;
+      }
+
+      td.transition.empty {
+          background: #eee;
+      }
+  </style>
+</head>
+<body>
+<p class="version">v0.12.0.29, Commit 8bfcb0d4 <strong>Diese Maschine schaltet direkt im Programmcode. Ihre Regeln sind hier von Hand beschrieben.</strong></p>
+<table><tr><td id="title">FlowHeaterToken</td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal" class="ref"></div><div class="state">Normal</div><div class="updates"><code></code></div></td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-TokenRequested" class="ref"></div><div class="state">TokenRequested</div><div class="updates"><code></code></div></td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-FullTokenGranted" class="ref"></div><div class="state">FullTokenGranted</div><div class="updates"><code></code></div></td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-LimitTokenGranted" class="ref"></div><div class="state">LimitTokenGranted</div><div class="updates"><code></code></div></td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-NoTokenGranted" class="ref"></div><div class="state">NoTokenGranted</div><div class="updates"><code></code></div></td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error" class="ref"></div><div class="state">Error</div><div class="updates"><code></code></div></td><td class="state"><div id="0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback" class="ref"></div><div class="state">AutonomousFallback</div><div class="updates"><code></code></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">1</div><div class="clause"><code>(FuseGroupName changed) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">2</div><div class="clause"><code>(demand completed) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Normal">Normal</a></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">3</div><div class="clause"><code>(valid response: full token) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-FullTokenGranted">FullTokenGranted</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">4</div><div class="clause"><code>(valid response: limit token) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-LimitTokenGranted">LimitTokenGranted</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">5</div><div class="clause"><code>(valid response: no token) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-NoTokenGranted">NoTokenGranted</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">6</div><div class="clause"><code>(token required and follower not connected or not ready) == true</code></div></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">7</div><div class="clause"><code>(token required) == true</code></div></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-TokenRequested">TokenRequested</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">8</div><div class="clause"><code>(MQTT disconnected) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">9</div><div class="clause"><code>(token response timeout) == true</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">10</div><div class="clause"><code>(leader unavailable or changed) == true</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">11</div><div class="clause"><code>(connected, ready and RecoveryRetryMs elapsed) == true</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-TokenRequested">TokenRequested</a></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">12</div><div class="clause"><code>(exception in control) == true</code></div></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">13</div><div class="clause"><code>(fallback control failed) == true</code></div></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error">Error</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error">Error</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error">Error</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error">Error</a></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error">Error</a></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-Error">Error</a></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">14</div><div class="clause"><code>(fallback control failed) == false</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#0768bdfa-84c5-3aba-b9f3-3a86a0e2a831-AutonomousFallback">AutonomousFallback</a></div></td><td class="transition empty"></td></tr></table>
+</body>
+</html>

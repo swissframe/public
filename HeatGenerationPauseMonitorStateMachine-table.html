@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Friday, December 4, 2026 8:30 AM -->
+<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Friday, December 4, 2026 5:35 PM -->
 
 <html lang="de">
 <head>
   <meta charset="UTF-8"/>
-  <title>HeatGenerationPauseMonitor - v0.12.0.28</title>
+  <title>HeatGenerationPauseMonitor - v0.12.0.29</title>
   <style>
       a,
       a:visited,
@@ -125,7 +125,7 @@
   </style>
 </head>
 <body>
-<p class="version">v0.12.0.28, Commit a04aeee3 <strong></strong></p>
+<p class="version">v0.12.0.29, Commit 8bfcb0d4 <strong></strong></p>
 <table><tr><td id="title">HeatGenerationPauseMonitor</td><td class="state"><div id="d7b1bb7f-6aeb-3ba6-84ec-3300d3c0e6d6-Idle" class="ref"></div><div class="state">Idle</div><div class="updates"><code>IsRequestingPauseCountReset = false;</code></div></td><td class="state"><div id="d7b1bb7f-6aeb-3ba6-84ec-3300d3c0e6d6-Active" class="ref"></div><div class="state">Active</div><div class="updates"><code>IsRequestingPauseCountReset = false;</code></div></td><td class="state"><div id="d7b1bb7f-6aeb-3ba6-84ec-3300d3c0e6d6-Malfunction" class="ref"></div><div class="state">Malfunction</div><div class="updates"><code>IsRequestingPauseCountReset = false;</code></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">1</div><div class="clause"><code>IHeatGenerationMonitorStateMachine.PauseCount &gt; 0</code></div></div></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#d7b1bb7f-6aeb-3ba6-84ec-3300d3c0e6d6-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">2</div><div class="clause"><code>IHeatGenerationMonitorStateMachine.PauseCount &gt;=
   IHeatGenerationPauseMonitorConfiguration.MaximumPauseCount</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>IsDetectingMalfunction = true;</code></div><div class="transition">Go to <a href="#d7b1bb7f-6aeb-3ba6-84ec-3300d3c0e6d6-Malfunction">Malfunction</a></div></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">3</div><div class="clause"><code>IHeatGenerationMonitorStateMachine.PauseCount == 0</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code></code></div><div class="transition">Go to <a href="#d7b1bb7f-6aeb-3ba6-84ec-3300d3c0e6d6-Idle">Idle</a></div></td><td class="transition empty"></td></tr></table>
 </body>

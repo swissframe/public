@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Thursday, December 10, 2026 4:31 PM -->
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <title>VentilationMonitor - v0.12.0.30</title>
+  <style>
+      a,
+      a:visited,
+      a:active,
+      a:focus,
+      a:hover {
+          color: #00e;
+      }
+
+      code {
+          white-space: pre;
+      }
+
+      body,
+      table {
+          margin: 0;
+          padding: 0;
+          font-family: serif;
+      }
+
+      table {
+          border-collapse: collapse;
+          min-height: 100vh;
+          min-width: 100vw;
+      }
+
+      td {
+          padding: 0.5rem;
+      }
+
+      td#title {
+          top: 1px;
+          left: 1px;
+          z-index: 1000;
+          text-align: center;
+          font-size: 2rem;
+          font-weight: bold;
+      }
+
+      td.state {
+          top: 1px;
+          z-index: 100;
+          vertical-align: top;
+          overflow: hidden;
+      }
+
+      td.state > div.ref {
+          position: absolute;
+          left: -50vw;
+          height: 0;
+          display: block;
+          top: -1px;
+          width: 100vw;
+      }
+
+      td.state > div.state {
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+      }
+
+      td.clause {
+          left: 1px;
+          z-index: 100;
+          padding-left: 0;
+      }
+
+      td.clause > div.inner {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+      }
+
+      td.clause > div.inner > div.index {
+          font-size: 2rem;
+          font-weight: bold;
+          text-align: center;
+          flex-basis: 4rem;
+          width: 4rem;
+          flex-grow: 0;
+          flex-shrink: 0;
+      }
+
+      td#title,
+      td.state,
+      td.clause {
+          position: sticky;
+          background: #fff;
+          border: none;
+          outline: 1px solid #000;
+      }
+
+      td.transition {
+          position: relative;
+          z-index: 10;
+          border: 1px solid #000;
+      }
+
+      td.transition > div.actions {
+          margin-bottom: 0.5rem;
+      }
+
+      td.transition > div.transition {
+          font-size: 0.75rem;
+          font-family: sans-serif;
+      }
+
+      p.version {
+          margin: 0;
+          padding: 0.5rem;
+          font-family: sans-serif;
+          font-size: 0.875rem;
+      }
+
+      td.transition.empty {
+          background: #eee;
+      }
+  </style>
+</head>
+<body>
+<p class="version">v0.12.0.30, Commit d913af10 <strong></strong></p>
+<table><tr><td id="title">VentilationMonitor</td><td class="state"><div id="aad1aa55-3157-3494-ad7e-44f9fe00afa0-Idle" class="ref"></div><div class="state">Idle</div><div class="updates"><code>PauseCount = IVentilationPauseMonitorStateMachine.IsRequestingPauseCountReset == true ? 0 : PauseCount;</code></div></td><td class="state"><div id="aad1aa55-3157-3494-ad7e-44f9fe00afa0-Critical" class="ref"></div><div class="state">Critical</div><div class="updates"><code>PauseCount = IVentilationPauseMonitorStateMachine.IsRequestingPauseCountReset == true ? 0 : PauseCount;</code></div></td><td class="state"><div id="aad1aa55-3157-3494-ad7e-44f9fe00afa0-Pause" class="ref"></div><div class="state">Pause</div><div class="updates"><code>PauseCount = IVentilationPauseMonitorStateMachine.IsRequestingPauseCountReset == true ? 0 : PauseCount;</code></div></td><td class="state"><div id="aad1aa55-3157-3494-ad7e-44f9fe00afa0-Malfunction" class="ref"></div><div class="state">Malfunction</div><div class="updates"><code>PauseCount = IVentilationPauseMonitorStateMachine.IsRequestingPauseCountReset == true ? 0 : PauseCount;</code></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">1</div><div class="clause"><code>IVentilationControlService.Level == VentilationLevel.Off</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>DefrostCount = 0;
+Active.StopAndReset();</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Idle">Idle</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">2</div><div class="clause"><code>VentilationMonitorStateMachine.DefrostCount() &gt;= IVentilationMonitorConfiguration.MaximumDefrostCount</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>PauseCount++;
+Pause.Start();
+IsRequestingPause = true;</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Pause">Pause</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">3</div><div class="clause"><code>IVentilationControlService.VentilationMonitoringStart == true</code></div></div></td><td class="transition"><div class="actions"><code>DefrostCount = 1;
+Active.Start();</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Critical">Critical</a></div></td><td class="transition"><div class="actions"><code>DefrostCount++;</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Critical">Critical</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">4</div><div class="clause"><code>Active.ElapsedTime() &gt; IVentilationMonitorConfiguration.MaximumActiveDuration</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>DefrostCount = 1;
+Active.StopAndReset();</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Idle">Idle</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">5</div><div class="clause"><code>IVentilationPauseMonitorStateMachine.IsDetectingMalfunction == true</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Active.StopAndReset();
+Pause.StopAndReset();
+IsRequestingPause = false;</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Malfunction">Malfunction</a></div></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">6</div><div class="clause"><code>Pause.ElapsedTime() &gt; IVentilationMonitorConfiguration.MaximumPauseDuration</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>DefrostCount = 0;
+Active.StopAndReset();
+Pause.StopAndReset();
+IsRequestingPause = false;</code></div><div class="transition">Go to <a href="#aad1aa55-3157-3494-ad7e-44f9fe00afa0-Idle">Idle</a></div></td><td class="transition empty"></td></tr></table>
+</body>
+</html>

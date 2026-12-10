@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Friday, December 4, 2026 5:35 PM -->
+<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Thursday, December 10, 2026 4:31 PM -->
 
 <html lang="de">
 <head>
   <meta charset="UTF-8"/>
-  <title>VentilationPauseMonitor - v0.12.0.29</title>
+  <title>VentilationPauseMonitor - v0.12.0.30</title>
   <style>
       a,
       a:visited,
@@ -125,7 +125,7 @@
   </style>
 </head>
 <body>
-<p class="version">v0.12.0.29, Commit 8bfcb0d4 <strong></strong></p>
+<p class="version">v0.12.0.30, Commit d913af10 <strong></strong></p>
 <table><tr><td id="title">VentilationPauseMonitor</td><td class="state"><div id="bc16fa7b-86fa-3300-b3df-711960b198e3-Idle" class="ref"></div><div class="state">Idle</div><div class="updates"><code>IsRequestingPauseCountReset = false;</code></div></td><td class="state"><div id="bc16fa7b-86fa-3300-b3df-711960b198e3-Active" class="ref"></div><div class="state">Active</div><div class="updates"><code>IsRequestingPauseCountReset = false;</code></div></td><td class="state"><div id="bc16fa7b-86fa-3300-b3df-711960b198e3-Malfunction" class="ref"></div><div class="state">Malfunction</div><div class="updates"><code>IsRequestingPauseCountReset = false;</code></div></td></tr><tr><td class="clause"><div class="inner"><div class="index">1</div><div class="clause"><code>IVentilationMonitorStateMachine.PauseCount &gt; 0</code></div></div></td><td class="transition"><div class="actions"><code>Active.Start();</code></div><div class="transition">Go to <a href="#bc16fa7b-86fa-3300-b3df-711960b198e3-Active">Active</a></div></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">2</div><div class="clause"><code>IVentilationMonitorStateMachine.PauseCount &gt;= IVentilationPauseMonitorConfiguration.MaximumPauseCount</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Active.StopAndReset();
 IsDetectingMalfunction = true;</code></div><div class="transition">Go to <a href="#bc16fa7b-86fa-3300-b3df-711960b198e3-Malfunction">Malfunction</a></div></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">3</div><div class="clause"><code>Active.ElapsedTime() &gt; IVentilationPauseMonitorConfiguration.MaximumActiveDuration</code></div></div></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Active.StopAndReset();
 IsRequestingPauseCountReset = true;</code></div><div class="transition">Go to <a href="#bc16fa7b-86fa-3300-b3df-711960b198e3-Idle">Idle</a></div></td><td class="transition empty"></td></tr></table>

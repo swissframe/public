@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Friday, December 4, 2026 5:35 PM -->
+<!-- DON'T EDIT THIS FILE - AUTO-GENERATED CONTENT - Thursday, December 10, 2026 4:31 PM -->
 
 <html lang="de">
 <head>
   <meta charset="UTF-8"/>
-  <title>HeatPumpControl - v0.12.0.29</title>
+  <title>HeatPumpControl - v0.12.0.30</title>
   <style>
       a,
       a:visited,
@@ -125,7 +125,7 @@
   </style>
 </head>
 <body>
-<p class="version">v0.12.0.29, Commit 8bfcb0d4 <strong></strong></p>
+<p class="version">v0.12.0.30, Commit d913af10 <strong></strong></p>
 <table><tr><td id="title">HeatPumpControl</td><td class="state"><div id="22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Idle" class="ref"></div><div class="state">Idle</div><div class="updates"><code>IVentilationControlService.SetVentilationMonitoringStart(false);
 ICompressorActuator.Off();
 IExpansionValveControlStateMachine.Close();
@@ -221,17 +221,17 @@ IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.No
 Critical2.StopAndReset();
 IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.None);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Normal">Normal</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">11</div><div class="clause"><code>IEvaporatorTemperatureSensor.Read() &lt; IHeatPumpControlConfiguration.EvaporatorTemperatureCritical2</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Critical2.Start();
 IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.Level2);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Critical2">Critical2</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">12</div><div class="clause"><code>Critical1.ElapsedTime() &gt; IHeatPumpControlConfiguration.Critical1MaximumDuration</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Critical1.StopAndReset();
-IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.None);
+IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.DefrostOrDripOff);
 IsRequestingHeatPumpMonitoring = false;
 IVentilationControlService.SetVentilationMonitoringStart(true);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Defrost">Defrost</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">13</div><div class="clause"><code>IEvaporatorTemperatureSensor.Read() &gt; IHeatPumpControlConfiguration.EvaporatorTemperatureCritical2</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.Level2);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Critical2">Critical2</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">14</div><div class="clause"><code>IEvaporatorTemperatureSensor.Read() &lt;= IHeatPumpControlConfiguration.EvaporatorTemperatureMinimum ||
 Critical1.ElapsedTime() &gt; IHeatPumpControlConfiguration.Critical1MaximumDuration ||
 Critical2.ElapsedTime() &gt; IHeatPumpControlConfiguration.Critical2MaximumDuration</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>Critical1.StopAndReset();
 Critical2.StopAndReset();
-IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.None);
+IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.DefrostOrDripOff);
 IsRequestingHeatPumpMonitoring = false;
 IVentilationControlService.SetVentilationMonitoringStart(true);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Defrost">Defrost</a></div></td><td class="transition"><div class="actions"><code>Critical1.StopAndReset();
 Critical2.StopAndReset();
-IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.None);
+IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.DefrostOrDripOff);
 IsRequestingHeatPumpMonitoring = false;
 IVentilationControlService.SetVentilationMonitoringStart(true);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Defrost">Defrost</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">15</div><div class="clause"><code>IEvaporatorTemperatureSensor.Read() &lt;= IHeatPumpControlConfiguration.EvaporatorTemperatureCritical3</code></div></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition"><div class="actions"><code>IVentilationControlService.SetVentilationLevelRequest(VentilationLevelRequest.Level3);</code></div><div class="transition">Go to <a href="#22ba60bc-fc4d-37ac-85f7-33e6a7abfe94-Critical3">Critical3</a></div></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td><td class="transition empty"></td></tr><tr><td class="clause"><div class="inner"><div class="index">16</div><div class="clause"><code>IPressostatControlStateMachine.IsRequestingDefrostPause == true ||
 IVentilationMonitorStateMachine.IsRequestingPause == true ||
